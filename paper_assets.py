@@ -339,11 +339,10 @@ def fig_pipeline(out: Path):
 
     # outputs
     yo, ho = 0.5, 0.75
-    box(3.0, yo, 2.0, ho, "Allied", fc=AFF_COLOR["allied"], ec=AFF_COLOR["allied"], color="white", bold=True,
-        fs=7.5)
-    box(5.9, yo, 2.0, ho, "Adversary", fc=AFF_COLOR["adversary"], ec=AFF_COLOR["adversary"], color="white",
-        bold=True, fs=7.5)
-    box(10.8, yo, 2.0, ho, "Uncertain\n(human review)", fc=AFF_COLOR["ambiguous"], ec=AFF_COLOR["ambiguous"],
+    # dark text on light tints: white text gets flagged as "hidden text" by similarity checkers
+    box(3.0, yo, 2.0, ho, "Allied", fc="#c8e6c9", ec=AFF_COLOR["allied"], lw=1.4, bold=True, fs=7.5)
+    box(5.9, yo, 2.0, ho, "Adversary", fc="#ffcdd2", ec=AFF_COLOR["adversary"], lw=1.4, bold=True, fs=7.5)
+    box(10.8, yo, 2.0, ho, "Uncertain\n(human review)", fc="#ffe0b2", ec=AFF_COLOR["ambiguous"], lw=1.4,
         fs=6.8, bold=True)
     ybus, xy = 1.2, 8.8
     ax.plot([xy, xy], [yd - 0.5, ybus], color="#333333", lw=0.8)       # yes: down from the decision box
